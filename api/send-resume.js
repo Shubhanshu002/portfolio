@@ -8,7 +8,7 @@ const CONFIG = {
     ownerTemplateId: process.env.EMAILJS_OWNER_TEMPLATE_ID || 'template_q8phv9g',
     resumeLink:
         process.env.RESUME_LINK ||
-        'https://drive.google.com/file/d/1fFCUVW_p5FhB7TwgK8G-6aKOUKHHs9fu/view?usp=sharing',
+        'https://drive.google.com/file/d/1ovDAv7EO3Tn-gm-34owrcMJdQbHySbBg/view?usp=drivesdk',
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
