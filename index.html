@@ -2105,7 +2105,7 @@
       }
     }
   </style>
- 
+
 </head>
 
 <body><canvas id="canvas"></canvas>
@@ -2192,8 +2192,8 @@
           <div><span class="code-pun">{</span></div>
           <div>&nbsp;&nbsp;<span class="code-key">role</span>: <span class="code-str">"Salesforce Developer"</span><span
               class="code-pun">,</span></div>
-          <div>&nbsp;&nbsp;<span class="code-key">exp</span>: <span class="code-str">"1+ year @ Cloud
-              Centric"</span><span class="code-pun">,</span></div>
+          <div>&nbsp;&nbsp;<span class="code-key">exp</span>: <span class="code-str">"2+ year @ Cloud
+              Centric Infotech Pvt. Ltd"</span><span class="code-pun">,</span></div>
           <div>&nbsp;&nbsp;<span class="code-key">certs</span>: <span class="code-num">5</span><span
               class="code-pun">,</span></div>
           <div>&nbsp;&nbsp;<span class="code-key">ai</span>: <span class="code-str">"Agentforce Specialist
@@ -2203,7 +2203,8 @@
         </div>
         <div class="tag-cloud">
           <span class="tag tb">Apex</span><span class="tag tp">LWC</span><span class="tag tg">Flows</span>
-          <span class="tag ty">Agentforce AI</span><span class="tag tc">Service Cloud</span>
+          <span class="tag ty">Agentforce AI</span><span class="tag tc">Service Cloud</span><span class="tag tc">Sales
+            Cloud</span>
           <span class="tag tr">REST APIs</span><span class="tag tb">Omni-Channel</span>
           <span class="tag tp">SOQL</span><span class="tag tg">Visualforce</span><span class="tag ty">SAP
             Integration</span>
@@ -2845,52 +2846,52 @@
       else { spin.classList.remove('active'); txt.textContent = '\uD83D\uDCEC Send Resume to My Email'; }
     }
     async function submitResumeRequest() {
-  clearRRErrors();
+      clearRRErrors();
 
-  var name    = document.getElementById('rr-name').value.trim();
-  var email   = document.getElementById('rr-email').value.trim();
-  var purpose = document.getElementById('rr-purpose').value.trim() || 'Not specified';
+      var name = document.getElementById('rr-name').value.trim();
+      var email = document.getElementById('rr-email').value.trim();
+      var purpose = document.getElementById('rr-purpose').value.trim() || 'Not specified';
 
-  var valid = true;
-  if (!name || name.length < 2) {
-    document.getElementById('rr-name').classList.add('error');
-    document.getElementById('rr-name-err').classList.add('show');
-    valid = false;
-  }
-  var emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || !emailReg.test(email)) {
-    document.getElementById('rr-email').classList.add('error');
-    document.getElementById('rr-email-err').classList.add('show');
-    valid = false;
-  }
-  if (!valid) return;
+      var valid = true;
+      if (!name || name.length < 2) {
+        document.getElementById('rr-name').classList.add('error');
+        document.getElementById('rr-name-err').classList.add('show');
+        valid = false;
+      }
+      var emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailReg.test(email)) {
+        document.getElementById('rr-email').classList.add('error');
+        document.getElementById('rr-email-err').classList.add('show');
+        valid = false;
+      }
+      if (!valid) return;
 
-  setRRLoading(true);
+      setRRLoading(true);
 
-  try {
-    const response = await fetch('/api/send-resume', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, purpose })
-    });
+      try {
+        const response = await fetch('/api/send-resume', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, purpose })
+        });
 
-    const data = await response.json();
+        const data = await response.json();
 
-    if (response.ok && data.success) {
-      setRRLoading(false);
-      showRRSuccess();
-    } else {
-      throw new Error(data.error || 'Unknown server error');
+        if (response.ok && data.success) {
+          setRRLoading(false);
+          showRRSuccess();
+        } else {
+          throw new Error(data.error || 'Unknown server error');
+        }
+
+      } catch (err) {
+        setRRLoading(false);
+        var errEl = document.getElementById('rr-send-err');
+        errEl.textContent = '❌ Something went wrong. Please email me directly at shubhanshumohan274@gmail.com';
+        errEl.classList.add('show');
+        console.error('Resume request error:', err);
+      }
     }
-
-  } catch (err) {
-    setRRLoading(false);
-    var errEl = document.getElementById('rr-send-err');
-    errEl.textContent = '❌ Something went wrong. Please email me directly at shubhanshumohan274@gmail.com';
-    errEl.classList.add('show');
-    console.error('Resume request error:', err);
-  }
-}
     function showRRSuccess() {
       document.getElementById('rr-form-state').style.display = 'none';
       document.getElementById('rr-success-state').classList.add('show');
