@@ -1833,6 +1833,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       opacity: 0;
       pointer-events: none;
       transition: opacity .3s ease;
@@ -1850,6 +1853,7 @@
       border-radius: 20px;
       width: 100%;
       max-width: 480px;
+      margin: auto;
       position: relative;
       transform: translateY(28px) scale(.96);
       transition: transform .35s cubic-bezier(.4, 0, .2, 1);
@@ -2133,8 +2137,17 @@
     }
 
     @media(max-width:640px) {
+      nav {
+        padding: 0 16px
+      }
+
       .nav-links {
         display: none
+      }
+
+      .hire-btn {
+        padding: 10px 18px;
+        font-size: 12px
       }
 
       .about-wrap {
@@ -2159,8 +2172,35 @@
         max-height: 96vh
       }
 
+      .rr-overlay {
+        padding: 12px
+      }
+
       .rr-box {
-        width: 98%
+        width: 100%;
+        border-radius: 16px
+      }
+
+      .rr-body {
+        padding: 22px 18px 24px
+      }
+
+      .rr-close {
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+        font-size: 16px
+      }
+
+      .rr-input {
+        font-size: 16px;
+        padding: 12px 14px
+      }
+
+      .rr-submit {
+        padding: 14px;
+        font-size: 14px
       }
     }
   </style>
@@ -2176,7 +2216,7 @@
       <a href="#projects">Projects</a><a href="#experience">Experience</a>
       <a href="#education">Education</a><a href="#contact">Contact</a>
     </div>
-    <button class="hire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">&#x1F680;
+    <button class="hire-btn" type="button" onclick="openResumeModal()">&#x1F680;
       Hire Me</button>
   </nav>
   <section id="hero">
@@ -2938,7 +2978,9 @@
       clearRRErrors();
       document.getElementById('resumeModal').classList.add('open');
       document.body.style.overflow = 'hidden';
-      setTimeout(function () { document.getElementById('rr-name').focus(); }, 350);
+      if (window.innerWidth > 640) {
+        setTimeout(function () { document.getElementById('rr-name').focus(); }, 350);
+      }
     }
     function closeResumeModal() {
       document.getElementById('resumeModal').classList.remove('open');
